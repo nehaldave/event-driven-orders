@@ -1,0 +1,40 @@
+{
+  "name": "event-driven-orders",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Event-driven microservices in Node.js + TypeScript: orders, payments and notifications over RabbitMQ with the transactional outbox pattern, idempotent consumers and retries.",
+  "license": "MIT",
+  "author": "Nehal Dave",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "jest",
+    "test:coverage": "jest --coverage",
+    "start:order": "node dist/services/order/index.js",
+    "start:payment": "node dist/services/payment/index.js",
+    "start:notification": "node dist/services/notification/index.js"
+  },
+  "dependencies": {
+    "amqplib": "^0.10.9",
+    "express": "^4.22.3",
+    "ioredis": "^5.11.1",
+    "pg": "^8.23.1",
+    "pino": "^9.14.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/amqplib": "^0.10.8",
+    "@types/express": "^4.17.25",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.20.7",
+    "@types/pg": "^8.23.1",
+    "@types/supertest": "^6.0.3",
+    "jest": "^29.7.0",
+    "supertest": "^7.3.2",
+    "ts-jest": "^29.4.15",
+    "typescript": "^5.9.3"
+  }
+}
